@@ -1,0 +1,15 @@
+# Makefile
+CXX = g++
+CXXFLAGS = -std=c++17 -Wall
+INCLUDE = -Iinclude
+SRC = src/Packet.cpp src/Queue.cpp src/main.cpp
+OUT = network_monitor
+
+all:
+	$(CXX) $(CXXFLAGS) $(INCLUDE) $(SRC) -o $(OUT)
+
+run:
+	sudo ./$(OUT)
+
+clean:
+	rm -f $(OUT)
