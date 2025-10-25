@@ -62,7 +62,7 @@ make
 Capturing with raw sockets requires root privileges. Run the compiled binary as root (or with sudo):
 
 ```bash
-sudo ./network_monitor
+sudo ./Network Monitor
 ```
 
 The program presents a simple menu with options to start/stop capture, show captured packets, dissect, filter, display with simulated delays, and replay packets.
@@ -93,4 +93,27 @@ Important runtime notes:
 ## Contribution
 
 This is a small educational repo. Feel free to open issues or submit pull requests to improve portability, robustness, and tests.
+
+## How to run
+
+Two quick ways to run the project:
+
+- Run the precompiled `testAll` executable (if present):
+  - PowerShell / Windows: `.\testAll.exe` or `.\src\testAll.exe` (adjust path if the binary lives in `src/`)
+  - macOS / Linux: `./testAll` or `./src/testAll`
+
+- Compile and run the main program (example commands):
+  - C++ (g++ example - Windows/PowerShell with MinGW or Linux/macOS):
+    - Compile (Windows PowerShell):
+      - `g++ -std=c++17 src\\*.cpp -Iincludes -o network_monitor.exe -pthread`
+      - Run: `.\network_monitor.exe`
+    - Compile (Linux/macOS):
+      - `g++ -std=c++17 src/*.cpp -Iincludes -o network_monitor -pthread`
+      - Run (Linux, root required for capture): `sudo ./network_monitor`
+
+  - Java (if the project had Java sources):
+    - `javac Main.java`
+    - `java Main`
+
+
 
